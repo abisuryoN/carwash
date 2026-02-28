@@ -1,0 +1,259 @@
+/* reports.css – shared by daily & monthly report, depends on layout.css */
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Page Header ── */
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: .75rem;
+  animation: cardIn .4s ease both;
+}
+
+.report-link {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--navy-700);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.report-link:hover {
+  color: #0f2040;
+}
+
+/* ── Filter Bar ── */
+.filter-bar {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+  padding: .9rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+  animation: cardIn .4s .07s ease both;
+}
+
+.filter-label {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+
+.filter-select,
+.filter-date {
+  padding: .55rem .9rem;
+  border: 1.5px solid var(--gray-200);
+  border-radius: .75rem;
+  font-family: inherit;
+  font-size: .875rem;
+  color: var(--gray-800);
+  background: #f8fafc;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.filter-select:focus,
+.filter-date:focus {
+  border-color: var(--navy-500);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+}
+
+.filter-date-hint {
+  font-size: .82rem;
+  color: var(--gray-400);
+}
+
+.filter-period {
+  margin-left: auto;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+/* ── Tombol Tampilkan — navy blue ── */
+.btn-ws-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  background: linear-gradient(135deg, #0f2040, #1d4ed8);
+  color: var(--white) !important;
+  border: none;
+  font-family: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  padding: .55rem 1.1rem;
+  border-radius: .75rem;
+  cursor: pointer;
+  transition: all .18s;
+  box-shadow: 0 4px 14px rgba(15,32,64,.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ws-green::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.btn-ws-green:hover {
+  background: linear-gradient(135deg, #0a1628, #1e3a8a);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(15,32,64,.5);
+}
+
+/* ── Summary Cards — semua navy blue ── */
+.report-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .report-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .report-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.report-card {
+  background: linear-gradient(135deg, #0f2040, #1d4ed8);
+  border-radius: var(--radius);
+  border: none;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(15,32,64,.28);
+  animation: cardIn .4s ease both;
+  transition: transform .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.report-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.report-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 26px rgba(15,32,64,.4);
+}
+
+.report-card:nth-child(1) { animation-delay: .05s; }
+.report-card:nth-child(2) { animation-delay: .10s; }
+.report-card:nth-child(3) { animation-delay: .15s; }
+.report-card:nth-child(4) { animation-delay: .20s; }
+.report-card:nth-child(5) { animation-delay: .25s; }
+
+.report-card-label {
+  font-size: .72rem;
+  color: rgba(255,255,255,.7);
+  font-weight: 600;
+  margin-bottom: .4rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.report-card-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+
+.report-card-value-lg {
+  font-size: 1.75rem;
+}
+
+.report-card-value-blue {
+  color: #93c5fd;
+}
+
+.report-card-value-red {
+  color: #fca5a5;
+}
+
+.report-card-value-negative {
+  color: #fca5a5;
+}
+
+/* Net profit card — sedikit lebih terang agar beda */
+.report-card-net {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  box-shadow: 0 6px 22px rgba(37,99,235,.45);
+}
+
+.report-card-net .report-card-label {
+  color: rgba(255,255,255,.8);
+}
+
+.report-card-net .report-card-value {
+  color: var(--white);
+  font-size: 1.3rem;
+}
+
+/* span 2 cols on small screens */
+.report-card-span {
+  grid-column: span 2;
+}
+
+@media (min-width: 1024px) {
+  .report-card-span {
+    grid-column: span 1;
+  }
+}
+
+/* ── Formula Bar ── */
+.formula-bar {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-size: .875rem;
+  color: var(--gray-600);
+  text-align: center;
+  animation: cardIn .4s .3s ease both;
+}
+
+.formula-bar strong {
+  color: var(--gray-800);
+}
+
+.formula-bar .profit-pos {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.formula-bar .profit-neg {
+  color: var(--red-600);
+  font-weight: 700;
+}

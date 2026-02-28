@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Allow direct file access
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route all requests through index.php
+RewriteRule ^(.*)$ index.php/$1 [QSA,L]
+
+# Deny access to sensitive files
+<FilesMatch "\.(env|log|ini|sh|sql|bak|cfg|conf)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

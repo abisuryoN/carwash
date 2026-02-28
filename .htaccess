@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /
+
+# Remove trailing slashes
+RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+# Redirect to public/ if not already there
+RewriteRule ^$ public/ [L]
+RewriteRule ((?s).*) public/$1 [L]
